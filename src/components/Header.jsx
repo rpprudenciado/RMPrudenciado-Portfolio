@@ -12,9 +12,10 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026        Added visible theme mode indicator              RMP         
   12/14/2026    Reverted theme toggle to icon-only circle           RMP         
   12/14/2026    Fixed UTF-8 dashes & scaled mobile navbar ~15%      RMP         
+  12/14/2026  Fixed About scroll clearance after mobile drawer     RMP         
 ================================================================================
 */
-import { useContext, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { ThemeContext } from '../context/themeContextValue';
@@ -32,24 +33,39 @@ const NAV_ROUTES = [
 const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
   const { state, dispatch } = useContext(ThemeContext);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
   const closeMenu = () => setMobileOpen(false);
 
+  const scrollToAbout = () => {
+    const aboutEl = document.getElementById('about');
+    if (!aboutEl) return;
+    const headerEl = headerRef.current;
+    const headerTop = headerEl ? Number.parseFloat(getComputedStyle(headerEl).top) || 0 : 14;
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
+    const clearance = Math.ceil(headerTop + headerHeight + 16);
+    const targetTop = Math.max(0, aboutEl.getBoundingClientRect().top + window.scrollY - clearance);
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  };
+
   const handleAboutClick = () => {
+    const wasMobileOpen = mobileOpen;
     closeMenu();
     onAboutSelect();
 
     if (location.pathname !== '/') {
       navigate('/');
-      setTimeout(() => {
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-      }, 90);
+      setTimeout(scrollToAbout, 120);
       return;
     }
 
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+    if (wasMobileOpen) {
+      requestAnimationFrame(() => requestAnimationFrame(scrollToAbout));
+    } else {
+      scrollToAbout();
+    }
   };
 
   const handleBrandClick = () => {
@@ -61,7 +77,7 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
   const isAboutHighlighted = location.pathname === '/' && aboutActive;
 
   return (
-    <header className={`${styles.headerShell} no-print`}>
+    <header ref={headerRef} className={`${styles.headerShell} no-print`}>
       <nav className={styles.navbar} aria-label="Primary navigation">
         <Link
           to="/"

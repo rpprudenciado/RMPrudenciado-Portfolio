@@ -24,6 +24,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026    Updated mobile Hero, About order & Open CV          RMP         
   12/14/2026  Centered mobile Hero, enlarged CTAs & spacing         RMP         
   12/14/2026  Left-aligned mobile Hero & stacked CTAs/stats         RMP         
+  12/14/2026   Adjusted #about scroll-mt & featured pill sizing     RMP         
 ================================================================================
 */
 import { Link } from 'react-router-dom';
@@ -121,7 +122,7 @@ const Home = ({ featuredProject, onSelectProject }) => (
 
     <div className="space-y-12 pt-2 sm:space-y-14 sm:pt-6 md:space-y-16">
       {/* About Card (Scrolled to on "About" click) */}
-      <section id="about" className="scroll-mt-40" aria-labelledby="about-heading">
+      <section id="about" className="scroll-mt-24 sm:scroll-mt-36" aria-labelledby="about-heading">
         <div className="grid grid-cols-1 gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:grid-cols-[340px_1fr] md:gap-10 md:p-10">
           <div className="contents md:mx-auto md:flex md:h-full md:w-full md:max-w-[340px] md:flex-col">
             <img
@@ -316,7 +317,7 @@ const Home = ({ featuredProject, onSelectProject }) => (
         <section aria-labelledby="spotlight-heading">
           <article className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rmp-accent-pill font-mono-label rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              <span className="rmp-accent-pill font-mono-label rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider sm:px-3 sm:text-xs">
                 Featured Case Study &middot; {featuredProject.course}
               </span>
               <span className="font-mono-label text-xs text-[var(--ink-muted)]">
