@@ -1,6 +1,6 @@
 # RMPrudenciado-Portfolio
 
-> Multi-page personal developer portfolio for Rhona-Mae P. Prudenciado (`@rpprudenciado`), built with React 19, Vite 8, Tailwind CSS, Sass, CSS Modules, and React Router.
+> A personal developer portfolio for Rhona-Mae P. Prudenciado (`@rpprudenciado`), built with React 19, Vite 8, Tailwind CSS, Sass, CSS Modules, and React Router.
 
 [![Live Website](https://img.shields.io/badge/Live_Website-GitHub_Pages-4C0827?style=for-the-badge&logo=githubpages&logoColor=white)](https://rpprudenciado.github.io/RMPrudenciado-Portfolio/)
 [![Working Branch](https://img.shields.io/badge/Working_Branch-20261213__RMP__PortfolioV2-050507?style=for-the-badge&logo=git&logoColor=white)](https://github.com/rpprudenciado/RMPrudenciado-Portfolio/tree/20261213_RMP_PortfolioV2)
@@ -16,7 +16,7 @@
 
 ## Overview
 
-A responsive multi-page React Single Page Application (SPA) built for internship (OJT) applications and academic portfolio evaluation. The application separates curated case studies, Arduino hardware lab documentation, verified technical certificates, a Guestbook and inquiry form, and a monochrome printable Curriculum Vitae (`/cv`) across dedicated client-side routes.
+A responsive multi-page React Single Page Application (SPA) built for internship (OJT) applications and academic portfolio evaluation. The application separates curated case studies, a grouped technical stack directory (`/skills`), Arduino hardware lab documentation, verified technical certificates, a Guestbook and inquiry form with FAQ accordion, and a monochrome printable Curriculum Vitae (`/cv`) across dedicated client-side routes.
 
 ## Technical Stack
 
@@ -27,19 +27,19 @@ A responsive multi-page React Single Page Application (SPA) built for internship
 
 ## Engineering Decisions
 
-- **HashRouter + Multi-Page Navigation:** Uses `HashRouter` with `<NavLink>` and `<Link>` so sub-routes (`/projects`, `/labs`, `/certificates`, `/contact`, `/cv`) never return HTTP 404 errors on static GitHub Pages hosting.
-- **Modular Data Split (`src/data/`):** Separates `profile.js`, `projects.js`, `labs.js`, `certificates.js`, and `skills.js` so repeating sections render cleanly via `.map()` with stable keys and zero duplication across routes.
-- **Resilient Live GitHub Fetch (`LiveReposStrip.jsx`):** Uses `useEffect`, `async/await`, `try/catch/finally`, and explicit `!response.ok` error throwing to fetch live `@rpprudenciado` repositories, falling back to `public/github-repos.json` if the GitHub API rate-limits with HTTP `403`.
-- **Dual-Mode Portal (`Modal.jsx`):** Uses `ReactDOM.createPortal` into `#modal-root` so both Case Study details and enlarged Hardware/Certificate previews work without duplicating overlay code.
+- **HashRouter + Multi-Page Navigation:** Uses `HashRouter` with `<NavLink>`, `<Link>`, and a shared `BackToHomeLink` pill so sub-routes (`/projects`, `/skills`, `/labs`, `/certificates`, `/contact`, `/cv`) never return HTTP 404 errors on static GitHub Pages hosting.
+- **Modular Data Split (`src/data/`):** Separates `profile.js`, `projects.js`, `labs.js`, `certificates.js`, and `skills.js` so repeating sections render cleanly via `.map()` with stable keys and zero duplication across routes (`Home.jsx`, `Skills.jsx`, and `CvPage.jsx`).
+- **Resilient Live GitHub Fetch (`LiveReposStrip.jsx` & `GitHubContributions.jsx`):** Uses `useEffect`, `async/await`, `try/catch/finally`, and explicit `!response.ok` error throwing to fetch live `@rpprudenciado` repositories and contribution heatmaps (`Last Year` and `2026`), falling back to `public/github-repos.json` and `public/github-contributions.json` if the API rate-limits.
+- **Dual-Mode & FAQ Portals (`Modal.jsx` & `FaqWidget.jsx`):** Uses `ReactDOM.createPortal` into `#modal-root` for Case Study details, enlarged Hardware/Certificate/PDF previews, and the sticky `Ask FAQ` dialog paired with a scroll-triggered `Back to top` button.
 
 ## Key Features
 
-- **Scroll-Up Sticky Header:** Hides smoothly while scrolling down and stays visible when scrolling up, with active route styling via `<NavLink>` and mobile drawer support down to `320px`.
+- **Always-Visible Sticky Header:** Responsive pill navbar with `<NavLink>` active states, `About` smooth scroll, circular icon-only Dark/Light toggle, and mobile drawer support down to `320px`.
 - **Persistent Light & Dark Modes:** Managed by `ThemeContext` (`useReducer` + `useEffect` + `localStorage`), using a `#050507` black canvas in dark mode and Soft Linen accents in light mode.
-- **Interactive Filtering & Search:** Layer and certificate category filtering wrapped in `useTransition` paired with `useMemo` search filtering on `/projects`.
-- **Hardware Gallery & Certificate Previews:** Reusable `Gallery.jsx` for Arduino Uno breadboard experiments and 10 certificate thumbnail cards opening in the Portal modal.
-- **Controlled Guestbook & Inquiry Form:** Lazy-loaded via `React.lazy` and `Suspense`, using `16px` inputs, `forwardRef` + `useRef` focus control, unified form validation, and non-persisted preview alerts.
-- **Printable Curriculum Vitae (`/cv`):** Dedicated monochrome print stylesheet configured for clean PDF export.
+- **Interactive Filtering, Search & Technical Stack:** Layer and certificate category filtering wrapped in `useTransition` paired with `useMemo` search filtering on `/projects`, plus a percentage-free `/skills` directory modeled on clean role metadata.
+- **Hardware Gallery, Certificate & PDF Previews:** Reusable `Gallery.jsx` covering all 6 Arduino Uno experiments (4 photo cards + 2 repo-only cards), 8 curated skill-building certificate cards with LinkedIn link, and 3 academic PDFs opening in the Portal modal.
+- **Controlled Guestbook & Inquiry Form:** Lazy-loaded via `React.lazy` and `Suspense`, using `forwardRef` + `useRef` to focus `#contact-name` on empty-name submit, unified form validation, inline status banner, and the shared 5-item `FaqAccordion`.
+- **Printable Curriculum Vitae (`/cv`):** Dedicated monochrome `Space Grotesk` print layout configured for clean PDF export.
 
 ## Coursework Concept Map
 
@@ -48,12 +48,12 @@ A responsive multi-page React Single Page Application (SPA) built for internship
 | `HashRouter`, `<Routes>`, `<Link>`, `<NavLink>` | `src/App.jsx`, `src/components/Header.jsx`, `src/pages/Home.jsx` |
 | Persistent Theme (`useReducer`, `useEffect`, `useContext`, `props.children`) | `src/context/ThemeContext.jsx` |
 | Search, Filter & Transitions (`useMemo`, `useCallback`, `useTransition`) | `src/App.jsx`, `src/pages/Projects.jsx`, `src/pages/Certificates.jsx` |
-| Live GitHub API (`async/await`, `try/catch/finally`, `.reduce()`) | `src/components/LiveReposStrip.jsx`, `public/github-repos.json` |
+| Live GitHub API (`async/await`, `try/catch/finally`, `.reduce()`) | `src/components/LiveReposStrip.jsx`, `src/components/GitHubContributions.jsx` |
 | ES6 Class Component | `src/components/LegacyBadge.jsx` |
 | Higher-Order Component (`withLogger`) | `src/hoc/withLogger.jsx` |
-| React Portals (`createPortal` + `Escape` close) | `src/components/Modal.jsx`, `index.html` (`#modal-root`) |
+| React Portals (`createPortal` + `Escape` close) | `src/components/Modal.jsx`, `src/components/FaqWidget.jsx`, `index.html` (`#modal-root`) |
 | `React.lazy` + `Suspense` + `forwardRef` + `useRef` Controlled Form | `src/pages/Contact.jsx`, `src/components/ContactForm.jsx` |
-| Reusable Picture Gallery | `src/components/Gallery.jsx`, `src/pages/Labs.jsx` |
+| Reusable Picture Gallery & Navigation | `src/components/Gallery.jsx`, `src/components/BackToHomeLink.jsx`, `src/pages/Labs.jsx` |
 | 4 Styling Approaches (Global, CSS Modules, CSS-in-JS, Sass) + Tailwind | `global.css`, `Header.module.css`, `ProjectCard.jsx`, `variables.scss` |
 
 ## Folder Structure
@@ -65,14 +65,16 @@ RMPrudenciado-Portfolio/
 │   ├── .nojekyll                   <- Disables Jekyll processing on gh-pages
 │   ├── 404.html                    <- Custom "Under Development" fallback page
 │   ├── favicon.png                 <- Rounded portrait browser tab icon
-│   └── github-repos.json           <- Cached fallback snapshot for HTTP 403 rate limits
+│   ├── github-contributions.json   <- Cached heatmap snapshot fallback
+│   ├── github-repos.json           <- Cached repository snapshot for HTTP 403 rate limits
+│   └── papers/                     <- Academic PDFs previewed inside Modal.jsx
 ├── src/
-│   ├── assets/                     <- Portrait, Arduino lab photos, 10 certificate PNGs
-│   ├── components/                 <- Header, Footer, Gallery, Modal, ProjectCard, ContactForm, LiveReposStrip
+│   ├── assets/                     <- Portrait, Arduino lab photos, certificate PNGs
+│   ├── components/                 <- Header, Footer, BackToHomeLink, FaqWidget, Gallery, GitHubContributions, LiveReposStrip, Modal, ProjectCard, ContactForm
 │   ├── context/                    <- ThemeContext + themeContextValue
 │   ├── data/                       <- profile.js, projects.js, labs.js, certificates.js, skills.js
 │   ├── hoc/                        <- withLogger.jsx
-│   ├── pages/                      <- Home, Projects, Labs, Certificates, Contact, CvPage
+│   ├── pages/                      <- Home, Projects, Skills, Labs, Certificates, Contact, CvPage
 │   ├── styles/                     <- global.css, variables.scss
 │   ├── App.jsx
 │   └── main.jsx
@@ -110,7 +112,7 @@ This application runs completely client-side as a static React SPA. It uses no b
 - **Proponent:** Rhona-Mae P. Prudenciado
 - **Degree:** Bachelor of Science in Information Technology
 - **Institution:** Asia Pacific College (APC)
-- **External Resources:** React Official Documentation (`react.dev`), React Router Documentation, Vite Documentation, Tailwind CSS, W3Schools, Lucide Icons, Google Fonts (`Plus Jakarta Sans`, `JetBrains Mono`)
+- **External Resources:** React Official Documentation (`react.dev`), React Router Documentation, Vite Documentation, Tailwind CSS, W3Schools, Lucide Icons, Google Fonts (`Plus Jakarta Sans`, `Space Grotesk`, `JetBrains Mono`)
 
 ## License
 
