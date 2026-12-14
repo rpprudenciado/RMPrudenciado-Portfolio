@@ -16,7 +16,7 @@
 
 ## Overview
 
-A responsive multi-page React Single Page Application (SPA) built for internship (OJT) applications and academic portfolio evaluation. The application separates curated case studies, a grouped technical stack directory (`/skills`), Arduino hardware lab documentation, verified technical certificates, a Guestbook and inquiry form with FAQ accordion, and a monochrome printable Curriculum Vitae (`/cv`) across dedicated client-side routes.
+A responsive React Single Page Application (SPA) built for internship (OJT) applications and academic portfolio evaluation. The application separates curated case studies, a grouped technical stack directory (`/skills`), Arduino hardware lab documentation, verified technical certificates, a Guestbook and inquiry form with FAQ accordion, and a monochrome printable Curriculum Vitae (`/cv`) across dedicated client-side routes.
 
 ## Technical Stack
 
@@ -27,7 +27,7 @@ A responsive multi-page React Single Page Application (SPA) built for internship
 
 ## Engineering Decisions
 
-- **HashRouter + Multi-Page Navigation:** Uses `HashRouter` with `<NavLink>`, `<Link>`, and a shared `BackToHomeLink` pill so sub-routes (`/projects`, `/skills`, `/labs`, `/certificates`, `/contact`, `/cv`) never return HTTP 404 errors on static GitHub Pages hosting.
+- **HashRouter Route Navigation:** Uses `HashRouter` with `<NavLink>`, `<Link>`, and a shared `BackToHomeLink` pill so sub-routes (`/projects`, `/skills`, `/labs`, `/certificates`, `/contact`, `/cv`) never return HTTP 404 errors on static GitHub Pages hosting.
 - **Modular Data Split (`src/data/`):** Separates `profile.js`, `projects.js`, `labs.js`, `certificates.js`, and `skills.js` so repeating sections render cleanly via `.map()` with stable keys and zero duplication across routes (`Home.jsx`, `Skills.jsx`, and `CvPage.jsx`).
 - **Resilient Live GitHub Fetch (`LiveReposStrip.jsx` & `GitHubContributions.jsx`):** Uses `useEffect`, `async/await`, `try/catch/finally`, and explicit `!response.ok` error throwing to fetch live `@rpprudenciado` repositories and contribution heatmaps (`Last Year` and `2026`), falling back to `public/github-repos.json` and `public/github-contributions.json` if the API rate-limits.
 - **Dual-Mode & FAQ Portals (`Modal.jsx` & `FaqWidget.jsx`):** Uses `ReactDOM.createPortal` into `#modal-root` for Case Study details, enlarged Hardware/Certificate/PDF previews, and the sticky `Ask FAQ` dialog paired with a scroll-triggered `Back to top` button.
