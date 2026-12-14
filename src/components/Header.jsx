@@ -1,0 +1,192 @@
+/*
+PROGRAM NAME: Header.jsx
+DESCRIPTION: Scroll-up sticky navigation bar with NavLink routes and About scroll.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: Dec. 13, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/13/2026                     INITIAL                            RMP         
+================================================================================
+*/
+import { useContext, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { ThemeContext } from '../context/themeContextValue';
+import { PROFILE } from '../data/profile';
+import styles from './Header.module.css';
+
+const NAV_ROUTES = [
+  { label: 'Projects', to: '/projects' },
+  { label: 'Labs', to: '/labs' },
+  { label: 'Certificates', to: '/certificates' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
+  const { state, dispatch } = useContext(ThemeContext);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const closeMenu = () => setMobileOpen(false);
+
+  const handleAboutClick = () => {
+    closeMenu();
+    onAboutSelect();
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+      }, 90);
+      return;
+    }
+
+    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleBrandClick = () => {
+    closeMenu();
+    onClearAbout();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const isAboutHighlighted = location.pathname === '/' && aboutActive;
+
+  return (
+    <header className={`${styles.headerShell} no-print`}>
+      <nav className={styles.navbar} aria-label="Primary navigation">
+        <Link
+          to="/"
+          onClick={handleBrandClick}
+          className="font-mono-label flex shrink-0 items-center gap-2 text-base font-extrabold tracking-wider text-[var(--accent-display)] no-underline sm:gap-3 sm:text-[1.1rem]"
+          title="RM Prudenciado — Home"
+        >
+          <img
+            src={PROFILE.portrait}
+            alt=""
+            className="h-7 w-7 rounded-lg border border-[var(--border-subtle)] object-cover sm:h-9 sm:w-9"
+          />
+          <span>RMP</span>
+        </Link>
+
+        <div className={`${styles.navLinks} ${styles.desktopOnly}`}>
+          <button
+            type="button"
+            onClick={handleAboutClick}
+            className={`${styles.navItem} ${isAboutHighlighted ? styles.navItemActive : ''} cursor-pointer border-0 bg-transparent`}
+          >
+            About
+          </button>
+
+          {NAV_ROUTES.map(({ label, to }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={() => {
+                closeMenu();
+                onClearAbout();
+              }}
+              className={({ isActive }) =>
+                `${styles.navItem} ${isActive ? styles.navItemActive : ''}`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <NavLink
+            to="/cv"
+            onClick={() => {
+              closeMenu();
+              onClearAbout();
+            }}
+            className={({ isActive }) =>
+              `font-mono-label inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold no-underline transition-colors sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm ${
+                isActive
+                  ? 'border-[var(--accent-bg)] bg-[var(--accent-bg)] text-[var(--accent-ink)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--ink-primary)] text-[var(--bg-canvas)] hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)]'
+              }`
+            }
+            title="Open printable Curriculum Vitae"
+          >
+            <FileText className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+            <span>CV</span>
+          </NavLink>
+
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
+            aria-label={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] sm:h-12 sm:w-12"
+          >
+            {state.darkMode ? (
+              <Sun className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className={`${styles.mobileOnly} inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] sm:h-11 sm:w-11`}
+          >
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {mobileOpen && (
+        <div className={`${styles.mobileMenu} ${styles.mobileOnly}`} role="dialog" aria-label="Mobile menu">
+          <div className="flex flex-col gap-1">
+            <button
+              type="button"
+              onClick={handleAboutClick}
+              className={`font-mono-label w-full cursor-pointer rounded-lg border-0 px-3 py-2 text-left text-sm font-medium ${
+                isAboutHighlighted
+                  ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)]'
+                  : 'bg-transparent text-[var(--ink-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)]'
+              }`}
+            >
+              About
+            </button>
+
+            {NAV_ROUTES.map(({ label, to }) => (
+              <NavLink
+                key={`mobile-${to}`}
+                to={to}
+                onClick={() => {
+                  closeMenu();
+                  onClearAbout();
+                }}
+                className={({ isActive }) =>
+                  `font-mono-label block rounded-lg px-3 py-2 text-sm font-medium no-underline ${
+                    isActive
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)]'
+                      : 'text-[var(--ink-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)]'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;

@@ -1,0 +1,178 @@
+/*
+PROGRAM NAME: global.css
+DESCRIPTION: Global styles, Light/Dark CSS variables, responsive grids, and print rules.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: Dec. 13, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/13/2026                     INITIAL                            RMP         
+  12/13/2026             Added GitHub heatmap tokens                RMP         
+================================================================================
+*/
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-linen: #e6ebe0;
+  --ink-primary: #09090b;
+  --ink-muted: #52525b;
+  --accent-bg: #4c0827;
+  --accent-ink: #e6ebe0;
+  --accent-text: #4c0827;
+  --accent-display: #4c0827;
+  --border-subtle: rgba(9, 9, 11, 0.12);
+  --border-strong: rgba(76, 8, 39, 0.38);
+  --pill-border: rgba(76, 8, 39, 0.42);
+  --ring-focus: #4c0827;
+  --contrib-border: rgba(9, 9, 11, 0.08);
+  --contrib-0: #eef0ea;
+  --contrib-1: #e4c6d1;
+  --contrib-2: #c98aa3;
+  --contrib-3: #99355c;
+  --contrib-4: #4c0827;
+}
+
+.dark {
+  --bg-canvas: #050507;
+  --bg-surface: #0c0c0f;
+  --bg-linen: #141418;
+  --ink-primary: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --accent-bg: #4c0827;
+  --accent-ink: #e6ebe0;
+  --accent-text: #c43356;
+  --accent-display: #8f0f49;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(145, 24, 62, 0.52);
+  --pill-border: rgba(196, 51, 86, 0.5);
+  --ring-focus: #c43356;
+  --contrib-border: rgba(255, 255, 255, 0.06);
+  --contrib-0: #16161b;
+  --contrib-1: #3a1224;
+  --contrib-2: #621738;
+  --contrib-3: #8f0f49;
+  --contrib-4: #c43356;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background-color: #4c0827;
+  color: #e6ebe0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display-name {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.portrait-frame {
+  transition: transform 220ms ease;
+}
+
+.portrait-frame:hover {
+  transform: scale(1.01);
+}
+
+.cta-neutral {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.cta-neutral:hover,
+.cta-neutral:focus-visible,
+.cta-neutral[data-active='true'] {
+  background-color: var(--accent-bg);
+  color: var(--accent-ink);
+  border-color: var(--accent-bg);
+}
+
+.cta-neutral:active {
+  transform: translateY(1px);
+}
+
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
