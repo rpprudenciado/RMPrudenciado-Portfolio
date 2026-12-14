@@ -1,0 +1,41 @@
+/*
+PROGRAM NAME: variables.scss
+DESCRIPTION: Sass variables and utility classes for black dark surfaces and accents.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: Dec. 13, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/13/2026                     INITIAL                            RMP         
+================================================================================
+*/
+$obsidian-canvas: #050507;
+$obsidian-surface: #0c0c0f;
+$crimson-violet: #4c0827;
+$soft-linen: #e6ebe0;
+$mobile-breakpoint: 768px;
+
+.rmp-status-strip {
+  background-color: $obsidian-surface;
+  color: $soft-linen;
+  border-top: 1px solid rgba($soft-linen, 0.12);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.rmp-accent-pill {
+  background-color: $crimson-violet;
+  color: $soft-linen;
+  border: 1px solid rgba($soft-linen, 0.22);
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .rmp-status-strip {
+    font-size: 0.6875rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
