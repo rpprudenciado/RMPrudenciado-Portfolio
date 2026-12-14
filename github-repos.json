@@ -1,56 +1,56 @@
 ﻿[
-    {
-        "id":  1446673915,
-        "name":  "MOBPROG-IT252-REACT-W3SCHOOLS",
-        "description":  null,
-        "language":  "JavaScript",
-        "stargazers_count":  0,
-        "html_url":  "https://github.com/rpprudenciado/MOBPROG-IT252-REACT-W3SCHOOLS",
-        "updated_at":  "2026-12-10T15:22:16Z"
-    },
-    {
-        "id":  1490303014,
-        "name":  "Arduino-Embedded-Systems-Labs",
-        "description":  "Curated Arduino Uno C/C++ hardware experiments covering digital/analog I/O, PWM actuation, I2C LCD telemetry, environmental sensing, and DC motor speed control.",
-        "language":  "C++",
-        "stargazers_count":  0,
-        "html_url":  "https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs",
-        "updated_at":  "2026-12-09T18:37:54Z"
-    },
-    {
-        "id":  1474078527,
-        "name":  "WEBPROG-IT252",
-        "description":  "This is for school purposes",
-        "language":  "CSS",
-        "stargazers_count":  0,
-        "html_url":  "https://github.com/rpprudenciado/WEBPROG-IT252",
-        "updated_at":  "2026-11-27T08:20:56Z"
-    },
-    {
-        "id":  1470519672,
-        "name":  "Tracker-Expense",
-        "description":  "A daily expense tracker web app built with Vanilla JavaScript (ES6+) and Tailwind CSS featuring custom categories, dynamic filtering, and live totals.",
-        "language":  "JavaScript",
-        "stargazers_count":  0,
-        "html_url":  "https://github.com/rpprudenciado/Tracker-Expense",
-        "updated_at":  "2026-11-24T17:22:50Z"
-    },
-    {
-        "id":  1447658849,
-        "name":  "Structured-Career-Roadmap-Platform-To-Support-IT-Specialization-Decisions",
-        "description":  "Navig8.tech: An interactive web-based career roadmap platform to support IT specialization decisions and job readiness.",
-        "language":  "HTML",
-        "stargazers_count":  1,
-        "html_url":  "https://github.com/rpprudenciado/Structured-Career-Roadmap-Platform-To-Support-IT-Specialization-Decisions",
-        "updated_at":  "2026-11-11T19:02:00Z"
-    },
-    {
-        "id":  1451020768,
-        "name":  "rpprudenciado",
-        "description":  "? Rhona-Mae Prudenciado\u0027s Special GitHub Profile README",
-        "language":  null,
-        "stargazers_count":  0,
-        "html_url":  "https://github.com/rpprudenciado/rpprudenciado",
-        "updated_at":  "2026-11-11T10:48:23Z"
-    }
+  {
+    "id": 1447658849,
+    "name": "Structured-Career-Roadmap-Platform-To-Support-IT-Specialization-Decisions",
+    "description": "Navig8.tech: An interactive web-based career roadmap platform to support IT specialization decisions and job readiness.",
+    "language": "HTML",
+    "stargazers_count": 1,
+    "html_url": "https://github.com/rpprudenciado/Structured-Career-Roadmap-Platform-To-Support-IT-Specialization-Decisions",
+    "updated_at": "2026-11-11T19:02:00Z"
+  },
+  {
+    "id": 1447654717,
+    "name": "Motorcycle-Maintenance-Tracker-and-Alert-System",
+    "description": "MotoPulse: Motorcycle maintenance tracker and alert system utilizing algorithmic data structures (Min-Heaps, Stacks, Hash Tables).",
+    "language": "Python",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/rpprudenciado/Motorcycle-Maintenance-Tracker-and-Alert-System",
+    "updated_at": "2026-11-09T08:52:58Z"
+  },
+  {
+    "id": 1163903767,
+    "name": "Bank-Secure-Banking-System",
+    "description": "A desktop banking simulation application built with core Java, OOP principles, and JOptionPane GUI dialogs.",
+    "language": "Java",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/rpprudenciado/Bank-Secure-Banking-System",
+    "updated_at": "2026-11-09T08:53:01Z"
+  },
+  {
+    "id": 1470519672,
+    "name": "Tracker-Expense",
+    "description": "A daily expense tracker web app built with Vanilla JavaScript (ES6+) and Tailwind CSS featuring custom categories, dynamic filtering, and live totals.",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/rpprudenciado/Tracker-Expense",
+    "updated_at": "2026-11-24T17:22:50Z"
+  },
+  {
+    "id": 1490303014,
+    "name": "Arduino-Embedded-Systems-Labs",
+    "description": "Curated Arduino Uno C/C++ hardware experiments covering digital/analog I/O, PWM actuation, I2C LCD telemetry, environmental sensing, and DC motor speed control.",
+    "language": "C++",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs",
+    "updated_at": "2026-12-09T18:37:54Z"
+  },
+  {
+    "id": 1452232449,
+    "name": "Throttle-Therapy-Motorbike-Travel-Blog",
+    "description": "Throttle Therapy: A responsive multi-page motorbike travel blog built with semantic HTML5, CSS Grid, and Flexbox.",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "html_url": "https://github.com/rpprudenciado/Throttle-Therapy-Motorbike-Travel-Blog",
+    "updated_at": "2026-11-10T06:33:59Z"
+  }
 ]
