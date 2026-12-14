@@ -3,11 +3,11 @@
 > A personal developer portfolio for Rhona-Mae P. Prudenciado (`@rpprudenciado`), built with React 19, Vite 8, Tailwind CSS, Sass, CSS Modules, and React Router.
 
 [![Live Website](https://img.shields.io/badge/Live_Website-GitHub_Pages-4C0827?style=for-the-badge&logo=githubpages&logoColor=white)](https://rpprudenciado.github.io/RMPrudenciado-Portfolio/)
-[![Working Branch](https://img.shields.io/badge/Working_Branch-20261213__RMP__PortfolioV2-050507?style=for-the-badge&logo=git&logoColor=white)](https://github.com/rpprudenciado/RMPrudenciado-Portfolio/tree/20261213_RMP_PortfolioV2)
-[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Working Branch](https://img.shields.io/badge/Working_Branch-20261213__RMP__PortfolioV2-4C0827?style=for-the-badge&logo=git&logoColor=white)](https://github.com/rpprudenciado/RMPrudenciado-Portfolio/tree/20261213_RMP_PortfolioV2)
+[![React](https://img.shields.io/badge/React-19-4C0827?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-4C0827?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
-[![Sass](https://img.shields.io/badge/Sass-1.109-CC6699?style=for-the-badge&logo=sass&logoColor=white)](https://sass-lang.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-4C0827?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Sass](https://img.shields.io/badge/Sass-1.109-4C0827?style=for-the-badge&logo=sass&logoColor=white)](https://sass-lang.com/)
 
 - **Live GitHub Pages URL:** https://rpprudenciado.github.io/RMPrudenciado-Portfolio/
 - **Working Branch:** https://github.com/rpprudenciado/RMPrudenciado-Portfolio/tree/20261213_RMP_PortfolioV2
