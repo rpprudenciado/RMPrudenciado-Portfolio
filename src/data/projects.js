@@ -9,6 +9,7 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
   12/13/2026         Added PDF paper links & RevTech                RMP         
+  12/14/2026    Restored UTF-8 dashes & dots in project metadata      RMP         
 ================================================================================
 */
 export const SYSTEM_LAYERS = ['All', 'Web & UI/UX', 'Python & Java', 'Systems & Process'];
@@ -17,7 +18,7 @@ export const PROJECTS = [
   {
     id: 'navig8-tech',
     featured: true,
-    title: 'Navig8.tech â€” IT Specialization & Roadmap Platform',
+    title: 'Navig8.tech — IT Specialization & Roadmap Platform',
     course: 'USERDES / WEBPROG',
     category: 'Web & UI/UX',
     year: '2026',
@@ -41,7 +42,7 @@ export const PROJECTS = [
   {
     id: 'motopulse',
     featured: false,
-    title: 'MotoPulse â€” Motorcycle Maintenance & Alert System',
+    title: 'MotoPulse — Motorcycle Maintenance & Alert System',
     course: 'DASTRUC',
     category: 'Python & Java',
     year: '2026',
@@ -63,7 +64,7 @@ export const PROJECTS = [
   {
     id: 'bank-secure',
     featured: false,
-    title: 'Bank Secure â€” OOP Desktop Banking Simulation',
+    title: 'Bank Secure — OOP Desktop Banking Simulation',
     course: 'INPROLA',
     category: 'Python & Java',
     year: '2026',
@@ -83,7 +84,7 @@ export const PROJECTS = [
   {
     id: 'tracker-expense',
     featured: false,
-    title: 'Tracker Expense â€” Daily Spending Monitor',
+    title: 'Tracker Expense — Daily Spending Monitor',
     course: 'WEBPROG',
     category: 'Web & UI/UX',
     year: '2026',
@@ -103,7 +104,7 @@ export const PROJECTS = [
   {
     id: 'throttle-therapy',
     featured: false,
-    title: 'Throttle Therapy â€” Motorbike Travel Blog',
+    title: 'Throttle Therapy — Motorbike Travel Blog',
     course: 'USERDES / Web Foundations',
     category: 'Web & UI/UX',
     year: '2025',
@@ -123,7 +124,7 @@ export const PROJECTS = [
   {
     id: 'revtech-process',
     featured: false,
-    title: 'RevTech â€” MotoKit Smart Motor Shop Process Model',
+    title: 'RevTech — MotoKit Smart Motor Shop Process Model',
     course: 'BUSPROS',
     category: 'Systems & Process',
     year: '2026',
@@ -150,7 +151,7 @@ export const buildPaperPreview = (project) => {
     kind: 'media',
     data: {
       title: project.title,
-      subtitle: `${project.category} Â· ${project.course} Â· ${project.year}`,
+      subtitle: `${project.category} · ${project.course} · ${project.year}`,
       pdfUrl: resolvedUrl,
       caption: project.summary,
       externalUrl: resolvedUrl,

@@ -23,6 +23,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026      Left-aligned About CTA pill button row            RMP         
   12/14/2026    Updated mobile Hero, About order & Open CV          RMP         
   12/14/2026  Centered mobile Hero, enlarged CTAs & spacing         RMP         
+  12/14/2026  Left-aligned mobile Hero & stacked CTAs/stats         RMP         
 ================================================================================
 */
 import { Link } from 'react-router-dom';
@@ -58,7 +59,7 @@ const Home = ({ featuredProject, onSelectProject }) => (
       aria-labelledby="hero-heading"
       className="py-6 sm:flex sm:min-h-[calc(100vh-8.5rem)] sm:items-center"
     >
-      <div className="mx-auto w-full max-w-5xl text-center">
+      <div className="mx-auto w-full max-w-5xl text-left sm:text-center">
         <h1
           id="hero-heading"
           className="text-4xl font-extrabold tracking-tight text-[var(--accent-display)] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[5.85rem]"
@@ -70,46 +71,46 @@ const Home = ({ featuredProject, onSelectProject }) => (
           {PROFILE.tagline}
         </p>
 
-        <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-4 sm:text-base md:text-[1.125rem]">
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)] sm:mx-auto sm:mt-4 sm:text-base md:text-[1.125rem]">
           {PROFILE.subTagline}
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-10 sm:gap-4">
+        <div className="mt-7 flex flex-col gap-2.5 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           <Link
             to="/projects"
-            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
+            className="cta-neutral inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold no-underline sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
             <span>Explore Projects</span>
-            <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </Link>
 
           <Link
             to="/labs"
-            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
+            className="cta-neutral inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold no-underline sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
-            <Cpu className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
+            <Cpu className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             <span>Hardware Labs</span>
           </Link>
 
           <Link
             to="/contact"
-            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
+            className="cta-neutral inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold no-underline sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
             <span>Get in Touch</span>
-            <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </Link>
         </div>
 
-        <dl className="mx-auto mt-7 grid max-w-4xl grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:mt-12">
+        <dl className="mx-auto mt-7 grid max-w-4xl grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:mt-12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {VERIFIABLE_STATS.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col justify-between px-2 py-3 text-center sm:px-6 sm:py-5"
+              className="flex flex-col justify-between px-4 py-4 text-center sm:px-6 sm:py-5"
             >
-              <dt className="font-mono-label text-[9px] leading-tight tracking-wider text-[var(--ink-muted)] sm:text-xs">
+              <dt className="font-mono-label text-[11px] leading-tight tracking-wider text-[var(--ink-muted)] sm:text-xs">
                 {stat.label}
               </dt>
-              <dd className="tabular-nums mt-1.5 text-xl font-bold text-[var(--ink-primary)] sm:text-3xl md:text-4xl">
+              <dd className="tabular-nums mt-1.5 text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl md:text-4xl">
                 {stat.value}
               </dd>
             </div>

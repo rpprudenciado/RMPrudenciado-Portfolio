@@ -9,6 +9,7 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
   12/14/2026  Curated skill certificates (6 featured + all)         RMP         
+  12/14/2026    Restored UTF-8 em-dash in Java title                  RMP         
 ================================================================================
 */
 import certCisco1Img from '../assets/certificates/exploring-networks-cisco-packet-tracer.png';
@@ -78,7 +79,7 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-java',
-    title: 'Java Foundations â€” Award of Completion',
+    title: 'Java Foundations — Award of Completion',
     issuer: 'Oracle Academy',
     category: 'Software & Data',
     year: '2026',

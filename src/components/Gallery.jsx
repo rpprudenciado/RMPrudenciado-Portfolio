@@ -9,6 +9,7 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
   12/14/2026   Grouped photo cards and repo-only lab cards          RMP         
+  12/14/2026      Restored UTF-8 middle dots in subtitles             RMP         
 ================================================================================
 */
 import { ArrowUpRight, Cpu, Maximize2 } from 'lucide-react';
@@ -33,7 +34,7 @@ const Gallery = ({ items, onPreview }) => {
                   kind: 'media',
                   data: {
                     title: item.title,
-                    subtitle: `${item.code} Â· ${item.pins}`,
+                    subtitle: `${item.code} · ${item.pins}`,
                     image: item.image,
                     caption: item.summary,
                     externalUrl: item.branchUrl,
@@ -77,7 +78,7 @@ const Gallery = ({ items, onPreview }) => {
                       kind: 'media',
                       data: {
                         title: item.title,
-                        subtitle: `${item.code} Â· ${item.pins}`,
+                        subtitle: `${item.code} · ${item.pins}`,
                         image: item.image,
                         caption: item.summary,
                         externalUrl: item.branchUrl,

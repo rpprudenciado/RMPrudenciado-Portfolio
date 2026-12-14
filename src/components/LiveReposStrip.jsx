@@ -10,6 +10,7 @@ DATE COMPILED: Dec. 13, 2026
   12/13/2026                     INITIAL                            RMP         
   12/14/2026          Curated 6 skill-building repos                RMP         
   12/14/2026    Accentuated & enlarged Live Repos heading           RMP         
+  12/14/2026     Restored UTF-8 em-dash in status note                RMP         
 ================================================================================
 */
 import { useEffect, useState } from 'react';
@@ -103,7 +104,7 @@ const LiveReposStrip = () => {
           <p className="mt-1.5 text-sm text-[var(--ink-muted)] md:text-base">
             Curated skill-building repositories from @{PROFILE.githubUsername} ({repos.length}{' '}
             shown &middot; {totalStars} {totalStars === 1 ? 'star' : 'stars'} total)
-            {statusNote ? ` â€” ${statusNote}` : ''}
+            {statusNote ? ` — ${statusNote}` : ''}
           </p>
         </div>
 

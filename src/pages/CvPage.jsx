@@ -12,6 +12,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026  Upgraded CV typography, honors & OJT metadata         RMP         
   12/14/2026   Added BackToHomeLink in print-hidden header          RMP         
   12/14/2026       Tightened mobile section top padding             RMP         
+  12/14/2026     Restored UTF-8 em-dashes in project titles           RMP         
 ================================================================================
 */
 import { Printer } from 'lucide-react';
@@ -21,7 +22,7 @@ import { TECHNICAL_STACK_GROUPS } from '../data/skills';
 
 const CV_PROJECTS = [
   {
-    title: 'Navig8.tech â€” IT Specialization & Roadmap Platform',
+    title: 'Navig8.tech — IT Specialization & Roadmap Platform',
     year: '2026',
     bullets: [
       'Built an interactive career-track assessment and roadmap SPA in React, Vite, and Tailwind CSS.',
@@ -29,7 +30,7 @@ const CV_PROJECTS = [
     ],
   },
   {
-    title: 'MotoPulse â€” Motorcycle Maintenance & Alert System',
+    title: 'MotoPulse — Motorcycle Maintenance & Alert System',
     year: '2026',
     bullets: [
       'Built a Python scheduling engine using Min-Heaps for urgent service ranking, Hash Maps for O(1) lookups, and Stacks.',
@@ -43,7 +44,7 @@ const CV_PROJECTS = [
     ],
   },
   {
-    title: 'Bank Secure â€” OOP Desktop Banking Simulation',
+    title: 'Bank Secure — OOP Desktop Banking Simulation',
     year: '2026',
     bullets: [
       'Developed a Java 11+ Swing desktop simulation enforcing encapsulated account models and transaction validation.',

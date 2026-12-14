@@ -11,6 +11,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026   Show 6 initial cards + View All Certificates         RMP         
   12/14/2026      Added BackToHomeLink navigation header            RMP         
   12/14/2026       Tightened mobile section top padding             RMP         
+  12/14/2026      Restored UTF-8 middle dots in subtitles             RMP         
 ================================================================================
 */
 import { useState } from 'react';
@@ -76,7 +77,7 @@ const Certificates = ({
                   kind: 'media',
                   data: {
                     title: cert.title,
-                    subtitle: `${cert.category} Â· ${cert.issuer} Â· ${cert.year}`,
+                    subtitle: `${cert.category} · ${cert.issuer} · ${cert.year}`,
                     image: cert.image,
                     caption: `Verified completion certificate issued by ${cert.issuer} (${cert.year}).`,
                   },
