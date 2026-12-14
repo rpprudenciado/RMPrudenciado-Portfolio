@@ -8,6 +8,9 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026          Added Skills navigation route                 RMP         
+  12/14/2026        Added visible theme mode indicator              RMP         
+  12/14/2026    Reverted theme toggle to icon-only circle           RMP         
 ================================================================================
 */
 import { useContext, useState } from 'react';
@@ -19,6 +22,7 @@ import styles from './Header.module.css';
 
 const NAV_ROUTES = [
   { label: 'Projects', to: '/projects' },
+  { label: 'Skills', to: '/skills' },
   { label: 'Labs', to: '/labs' },
   { label: 'Certificates', to: '/certificates' },
   { label: 'Contact', to: '/contact' },
@@ -62,7 +66,7 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
           to="/"
           onClick={handleBrandClick}
           className="font-mono-label flex shrink-0 items-center gap-2 text-base font-extrabold tracking-wider text-[var(--accent-display)] no-underline sm:gap-3 sm:text-[1.1rem]"
-          title="RM Prudenciado — Home"
+          title="RM Prudenciado â€” Home"
         >
           <img
             src={PROFILE.portrait}
@@ -121,14 +125,15 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
           <button
             type="button"
             onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-            aria-label={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] sm:h-12 sm:w-12"
+            aria-pressed={state.darkMode}
+            aria-label={state.darkMode ? 'Dark mode active. Switch to light mode' : 'Light mode active. Switch to dark mode'}
+            title={state.darkMode ? 'Dark mode active â€” switch to light mode' : 'Light mode active â€” switch to dark mode'}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] sm:h-11 sm:w-11"
           >
             {state.darkMode ? (
-              <Sun className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
-            ) : (
               <Moon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
             )}
           </button>
 

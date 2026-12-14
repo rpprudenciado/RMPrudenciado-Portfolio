@@ -1,6 +1,6 @@
 /*
 PROGRAM NAME: GitHubContributions.jsx
-DESCRIPTION: Live GitHub contribution heatmap with local JSON fallback.
+DESCRIPTION: Live GitHub contribution heatmap with year toggles and JSON fallback.
 AUTHOR: Prudenciado, Rhona-Mae
 DATE COMPILED: Dec. 13, 2026
 
@@ -8,6 +8,8 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026      Added Last Year / 2026 / 2025 toggles             RMP         
+  12/14/2026    Limited year toggles to Last Year and 2026          RMP         
 ================================================================================
 */
 import { useEffect, useMemo, useState } from 'react';
@@ -31,6 +33,10 @@ const MONTH_NAMES = [
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const LEVEL_STEPS = [0, 1, 2, 3, 4];
+const YEAR_OPTIONS = [
+  { id: 'last', label: 'Last Year' },
+  { id: '2026', label: '2026' },
+];
 
 const formatContributionDate = (isoDate) => {
   const parsed = new Date(`${isoDate}T00:00:00Z`);
@@ -86,14 +92,19 @@ const buildMonthMarkers = (weeks) => {
   });
 };
 
-const resolveTotalCount = (payload, entries) => {
-  if (typeof payload?.total?.lastYear === 'number') {
+const resolveTotalCount = (payload, entries, yearId) => {
+  const key = yearId === 'last' ? 'lastYear' : yearId;
+  if (typeof payload?.total?.[key] === 'number') {
+    return payload.total[key];
+  }
+  if (typeof payload?.total?.lastYear === 'number' && yearId === 'last') {
     return payload.total.lastYear;
   }
   return entries.reduce((sum, entry) => sum + (entry.count || 0), 0);
 };
 
 const GitHubContributions = () => {
+  const [selectedYear, setSelectedYear] = useState('last');
   const [entries, setEntries] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -107,7 +118,7 @@ const GitHubContributions = () => {
     const loadContributions = async () => {
       try {
         const response = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${PROFILE.githubUsername}?y=last`,
+          `https://github-contributions-api.jogruber.de/v4/${PROFILE.githubUsername}?y=${selectedYear}`,
         );
         if (!response.ok) {
           throw new Error(`Contributions API returned HTTP ${response.status}`);
@@ -119,7 +130,7 @@ const GitHubContributions = () => {
         }
         if (!active) return;
         setEntries(list);
-        setTotalCount(resolveTotalCount(payload, list));
+        setTotalCount(resolveTotalCount(payload, list, selectedYear));
         setStatusNote('');
         setErrorMessage('');
       } catch {
@@ -129,17 +140,25 @@ const GitHubContributions = () => {
             throw new Error(`Fallback returned HTTP ${fallbackRes.status}`);
           }
           const fallbackPayload = await fallbackRes.json();
-          const list = Array.isArray(fallbackPayload?.contributions)
+          const rawList = Array.isArray(fallbackPayload?.contributions)
             ? fallbackPayload.contributions
             : [];
+          const list =
+            selectedYear === 'last'
+              ? rawList
+              : rawList.filter((entry) => entry.date.startsWith(selectedYear));
+
+          if (list.length === 0) {
+            throw new Error(`No cached snapshot entries for ${selectedYear}`);
+          }
           if (!active) return;
           setEntries(list);
-          setTotalCount(resolveTotalCount(fallbackPayload, list));
+          setTotalCount(resolveTotalCount(fallbackPayload, list, selectedYear));
           setStatusNote('Showing cached snapshot.');
           setErrorMessage('');
         } catch {
           if (!active) return;
-          setErrorMessage('Unable to load GitHub contribution activity right now.');
+          setErrorMessage(`Unable to load ${selectedYear === 'last' ? 'recent' : selectedYear} GitHub activity right now.`);
         }
       } finally {
         if (active) setIsLoading(false);
@@ -150,7 +169,16 @@ const GitHubContributions = () => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [selectedYear]);
+
+  const handleYearChange = (nextYear) => {
+    if (nextYear === selectedYear) return;
+    setIsLoading(true);
+    setErrorMessage('');
+    setStatusNote('');
+    setHoveredEntry(null);
+    setSelectedYear(nextYear);
+  };
 
   const weeks = useMemo(() => buildCalendarWeeks(entries), [entries]);
   const monthMarkers = useMemo(() => buildMonthMarkers(weeks), [weeks]);
@@ -158,6 +186,8 @@ const GitHubContributions = () => {
   const activeDetails = hoveredEntry
     ? `${hoveredEntry.count} ${hoveredEntry.count === 1 ? 'contribution' : 'contributions'} on ${formatContributionDate(hoveredEntry.date)}`
     : 'Hover a day cell to inspect daily activity.';
+
+  const periodLabel = selectedYear === 'last' ? 'in the last year' : `in ${selectedYear}`;
 
   return (
     <div
@@ -182,25 +212,42 @@ const GitHubContributions = () => {
                 <span className="tabular-nums font-semibold text-[var(--ink-primary)]">
                   {totalCount}
                 </span>{' '}
-                contributions in the last year on{' '}
+                contributions {periodLabel} on{' '}
                 <span className="font-mono-label text-[var(--accent-text)]">
                   @{PROFILE.githubUsername}
                 </span>
-                {statusNote ? ` — ${statusNote}` : ''}
+                {statusNote ? ` â€” ${statusNote}` : ''}
               </>
             )}
           </p>
         </div>
 
-        <a
-          href={PROFILE.githubUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="cta-neutral inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold no-underline"
-        >
-          <span>View on GitHub</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Select contribution year">
+            {YEAR_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                data-active={selectedYear === opt.id}
+                aria-pressed={selectedYear === opt.id}
+                onClick={() => handleYearChange(opt.id)}
+                className="cta-neutral cursor-pointer rounded-full px-3 py-1 text-xs font-semibold"
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="cta-neutral inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold no-underline"
+          >
+            <span>View on GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {isLoading ? (
@@ -213,7 +260,7 @@ const GitHubContributions = () => {
           <div
             className="mt-5 overflow-x-auto pb-2"
             role="region"
-            aria-label={`GitHub contribution heatmap showing ${totalCount} contributions in the last year`}
+            aria-label={`GitHub contribution heatmap showing ${totalCount} contributions ${periodLabel}`}
           >
             <div className="min-w-[720px]">
               {/* Month Header Row */}

@@ -8,9 +8,12 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026      Added BackToHomeLink navigation header            RMP         
+  12/14/2026       Tightened mobile section top padding             RMP         
 ================================================================================
 */
 import { Search } from 'lucide-react';
+import BackToHomeLink from '../components/BackToHomeLink';
 import LiveReposStrip from '../components/LiveReposStrip';
 import { SYSTEM_LAYERS } from '../data/projects';
 
@@ -23,9 +26,10 @@ const Projects = ({
   isPending,
   children,
 }) => (
-  <section className="container py-8 md:py-12" aria-labelledby="projects-page-heading">
+  <section className="container py-4 sm:py-8 md:py-12" aria-labelledby="projects-page-heading">
     <div className="max-w-2xl">
-      <h1 id="projects-page-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
+      <BackToHomeLink />
+      <h1 id="projects-page-heading" className="mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">
         Projects &amp; Case Studies
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">

@@ -8,18 +8,29 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026          Curated 6 skill-building repos                RMP         
+  12/14/2026    Accentuated & enlarged Live Repos heading           RMP         
 ================================================================================
 */
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
-const EXCLUDED_REPOS = new Set([PROFILE.githubUsername, 'RMPrudenciado-Portfolio']);
+const CURATED_REPO_ORDER = [
+  'Structured-Career-Roadmap-Platform-To-Support-IT-Specialization-Decisions',
+  'Motorcycle-Maintenance-Tracker-and-Alert-System',
+  'Bank-Secure-Banking-System',
+  'Tracker-Expense',
+  'Arduino-Embedded-Systems-Labs',
+  'Throttle-Therapy-Motorbike-Travel-Blog',
+];
+
+const CURATED_REPO_INDEX = new Map(CURATED_REPO_ORDER.map((name, idx) => [name, idx]));
 
 const normalizeRepos = (list) =>
   list
-    .filter((repo) => !repo.fork && !EXCLUDED_REPOS.has(repo.name))
-    .slice(0, 6);
+    .filter((repo) => !repo.fork && CURATED_REPO_INDEX.has(repo.name))
+    .sort((a, b) => CURATED_REPO_INDEX.get(a.name) - CURATED_REPO_INDEX.get(b.name));
 
 const LiveReposStrip = () => {
   const [repos, setRepos] = useState([]);
@@ -34,7 +45,7 @@ const LiveReposStrip = () => {
     const fetchRepositories = async () => {
       try {
         const response = await fetch(
-          `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=10`,
+          `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=30`,
         );
         if (!response.ok) {
           throw new Error(`GitHub API returned HTTP ${response.status}`);
@@ -83,13 +94,16 @@ const LiveReposStrip = () => {
     <section className="mt-10 border-t border-[var(--border-subtle)] pt-8" aria-labelledby="live-repos-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="live-repos-heading" className="text-xl font-bold tracking-tight text-[var(--ink-primary)]">
+          <h2
+            id="live-repos-heading"
+            className="text-2xl font-extrabold tracking-tight text-[var(--accent-text)] md:text-3xl"
+          >
             Live GitHub Repositories
           </h2>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            Synced from @{PROFILE.githubUsername} ({repos.length} repositories shown &middot; {totalStars}{' '}
-            {totalStars === 1 ? 'star' : 'stars'} total)
-            {statusNote ? ` — ${statusNote}` : ''}
+          <p className="mt-1.5 text-sm text-[var(--ink-muted)] md:text-base">
+            Curated skill-building repositories from @{PROFILE.githubUsername} ({repos.length}{' '}
+            shown &middot; {totalStars} {totalStars === 1 ? 'star' : 'stars'} total)
+            {statusNote ? ` â€” ${statusNote}` : ''}
           </p>
         </div>
 
