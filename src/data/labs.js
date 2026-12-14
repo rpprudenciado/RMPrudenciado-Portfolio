@@ -8,6 +8,7 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026    Added Lab 01 & Lab 04 as repo-only entries          RMP         
 ================================================================================
 */
 import pwmDimmerImg from '../assets/02-pwm-led-dimmer.jpg';
@@ -16,6 +17,17 @@ import dht11LcdImg from '../assets/05-dht11-temp-humidity-lcd.jpg';
 import dcMotorPotImg from '../assets/06-dc-motor-potentiometer.jpg';
 
 export const HARDWARE_LABS = [
+  {
+    id: 'lab-01',
+    code: 'LAB 01',
+    title: 'Morse Code SOS Signal',
+    pins: 'D2 -> 220Î© Resistor -> LED',
+    summary:
+      'Transmits a continuous international SOS distress sequence using 100 ms dot pulses (S), 1000 ms dash pulses (O), and a 2000 ms cycle pause.',
+    image: null,
+    branchUrl:
+      'https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs/tree/Feature/Lab01-MorseSOS',
+  },
   {
     id: 'lab-02',
     code: 'LAB 02',
@@ -31,12 +43,23 @@ export const HARDWARE_LABS = [
     id: 'lab-03',
     code: 'LAB 03',
     title: 'Photoresistor (LDR) Light Sensor',
-    pins: 'A5 (LDR + 10kΩ) -> D12, D8 LEDs',
+    pins: 'A5 (LDR + 10kÎ©) -> D12, D8 LEDs',
     summary:
       'Reads ambient light intensity through a voltage divider every 1000 ms and switches dual indicator LEDs across three brightness thresholds.',
     image: photoresistorImg,
     branchUrl:
       'https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs/tree/Feature/Lab03-PhotoresistorSensor',
+  },
+  {
+    id: 'lab-04',
+    code: 'LAB 04',
+    title: 'I2C Bus Scanner & 16x2 LCD',
+    pins: 'A4 (SDA), A5 (SCL) -> I2C 0x27',
+    summary:
+      'Scans 7-bit I2C addresses (0x01-0x7E) over SDA/SCL to verify wiring, then initializes a 16x2 LiquidCrystal_I2C display at address 0x27.',
+    image: null,
+    branchUrl:
+      'https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs/tree/Feature/Lab04-I2cScannerAndLcd',
   },
   {
     id: 'lab-05',

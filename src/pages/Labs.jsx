@@ -8,15 +8,19 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026      Added BackToHomeLink navigation header            RMP         
+  12/14/2026   Added accent styling to Open Repository CTA          RMP         
 ================================================================================
 */
+import BackToHomeLink from '../components/BackToHomeLink';
 import { GithubIcon } from '../components/BrandIcons';
 import Gallery from '../components/Gallery';
 import { HARDWARE_LABS } from '../data/labs';
 
 const Labs = ({ onPreviewMedia }) => (
-  <section className="container py-8 md:py-12" aria-labelledby="labs-page-heading">
-    <div className="flex flex-wrap items-end justify-between gap-4">
+  <section className="container py-4 sm:py-8 md:py-12" aria-labelledby="labs-page-heading">
+    <BackToHomeLink />
+    <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
         <h1 id="labs-page-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl">
           Arduino Embedded Systems Labs
@@ -30,7 +34,7 @@ const Labs = ({ onPreviewMedia }) => (
         href="https://github.com/rpprudenciado/Arduino-Embedded-Systems-Labs"
         target="_blank"
         rel="noreferrer"
-        className="cta-neutral inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold no-underline"
+        className="cta-neutral cta-accent inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold no-underline"
       >
         <GithubIcon className="h-4 w-4" />
         <span>Open Repository</span>

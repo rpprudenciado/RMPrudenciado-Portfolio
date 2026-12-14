@@ -8,7 +8,7 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
-  12/13/2026             Added certificate-style PDF preview        RMP         
+  12/13/2026       Added certificate-style PDF preview              RMP         
 ================================================================================
 */
 import { useEffect } from 'react';

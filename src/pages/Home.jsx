@@ -8,7 +8,21 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
-  12/13/2026             Added GitHub contributions card              RMP         
+  12/13/2026         Added GitHub contributions card                RMP         
+  12/14/2026       Added /skills link in Focus section              RMP         
+  12/14/2026    Added school metadata & academic timeline           RMP         
+  12/14/2026  Moved uniform Education under portrait in #abo        RMP         
+  12/14/2026  Placed compact Core Engineering Focus in #abou        RMP         
+  12/14/2026  Aligned Education & Core Focus rows in #about         RMP         
+  12/14/2026  Aligned bottom edge of Education & Core Focus         RMP         
+  12/14/2026  Filled left column with equal-height Edu cards        RMP         
+  12/14/2026     Increased #about scroll-mt-40 clearance            RMP         
+  12/14/2026    Adjusted Hero height for main top padding           RMP         
+  12/14/2026        Centered About CTA pill button row              RMP         
+  12/14/2026     Applied cta-accent-border to About CTAs            RMP         
+  12/14/2026      Left-aligned About CTA pill button row            RMP         
+  12/14/2026    Updated mobile Hero, About order & Open CV          RMP         
+  12/14/2026  Centered mobile Hero, enlarged CTAs & spacing         RMP         
 ================================================================================
 */
 import { Link } from 'react-router-dom';
@@ -25,9 +39,9 @@ import {
   PenTool,
   Wrench,
 } from 'lucide-react';
-import { GithubIcon } from '../components/BrandIcons';
+import { GithubIcon, LinkedInIcon } from '../components/BrandIcons';
 import GitHubContributions from '../components/GitHubContributions';
-import { PROFILE, VERIFIABLE_STATS } from '../data/profile';
+import { ACADEMIC_MILESTONES, PROFILE, VERIFIABLE_STATS } from '../data/profile';
 import { ENGINEERING_FOCUS } from '../data/skills';
 
 const InlinePill = ({ icon: Icon, children }) => (
@@ -42,7 +56,7 @@ const Home = ({ featuredProject, onSelectProject }) => (
     {/* Opening Viewport: Hero Only */}
     <section
       aria-labelledby="hero-heading"
-      className="flex min-h-[calc(100vh-7.25rem)] items-center py-6"
+      className="py-6 sm:flex sm:min-h-[calc(100vh-8.5rem)] sm:items-center"
     >
       <div className="mx-auto w-full max-w-5xl text-center">
         <h1
@@ -52,47 +66,50 @@ const Home = ({ featuredProject, onSelectProject }) => (
           {PROFILE.shortName}
         </h1>
 
-        <p className="mt-5 text-xl font-medium text-[var(--ink-primary)] md:text-[1.65rem]">
+        <p className="mt-4 text-lg font-medium text-[var(--ink-primary)] sm:mt-5 sm:text-xl md:text-[1.65rem]">
           {PROFILE.tagline}
         </p>
 
-        <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)] md:text-[1.125rem]">
+        <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[var(--ink-muted)] sm:mt-4 sm:text-base md:text-[1.125rem]">
           {PROFILE.subTagline}
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-10 sm:gap-4">
           <Link
             to="/projects"
-            className="cta-neutral inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold no-underline"
+            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
             <span>Explore Projects</span>
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
           </Link>
 
           <Link
             to="/labs"
-            className="cta-neutral inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold no-underline"
+            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
-            <Cpu className="h-5 w-5" aria-hidden="true" />
+            <Cpu className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
             <span>Hardware Labs</span>
           </Link>
 
           <Link
             to="/contact"
-            className="cta-neutral inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold no-underline"
+            className="cta-neutral inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
           >
             <span>Get in Touch</span>
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" aria-hidden="true" />
           </Link>
         </div>
 
-        <dl className="mx-auto mt-12 grid max-w-4xl grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="mx-auto mt-7 grid max-w-4xl grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:mt-12">
           {VERIFIABLE_STATS.map((stat) => (
-            <div key={stat.label} className="px-6 py-5">
-              <dt className="font-mono-label text-xs tracking-wider text-[var(--ink-muted)]">
+            <div
+              key={stat.label}
+              className="flex flex-col justify-between px-2 py-3 text-center sm:px-6 sm:py-5"
+            >
+              <dt className="font-mono-label text-[9px] leading-tight tracking-wider text-[var(--ink-muted)] sm:text-xs">
                 {stat.label}
               </dt>
-              <dd className="tabular-nums mt-1.5 text-3xl font-bold text-[var(--ink-primary)] md:text-4xl">
+              <dd className="tabular-nums mt-1.5 text-xl font-bold text-[var(--ink-primary)] sm:text-3xl md:text-4xl">
                 {stat.value}
               </dd>
             </div>
@@ -101,103 +118,196 @@ const Home = ({ featuredProject, onSelectProject }) => (
       </div>
     </section>
 
-    <div className="space-y-14 pt-6 md:space-y-16">
+    <div className="space-y-12 pt-2 sm:space-y-14 sm:pt-6 md:space-y-16">
       {/* About Card (Scrolled to on "About" click) */}
-      <section id="about" className="scroll-mt-28" aria-labelledby="about-heading">
-        <div className="grid items-center gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 md:grid-cols-[310px_1fr] md:gap-10 md:p-10">
-          <div className="mx-auto w-full max-w-[310px]">
+      <section id="about" className="scroll-mt-40" aria-labelledby="about-heading">
+        <div className="grid grid-cols-1 gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:grid-cols-[340px_1fr] md:gap-10 md:p-10">
+          <div className="contents md:mx-auto md:flex md:h-full md:w-full md:max-w-[340px] md:flex-col">
             <img
               src={PROFILE.portrait}
               alt="Portrait of Rhona-Mae Prudenciado"
-              className="portrait-frame aspect-square w-full rounded-2xl border border-[var(--border-subtle)] object-cover"
+              className="portrait-frame order-1 mx-auto aspect-square w-full max-w-[340px] rounded-2xl border border-[var(--border-subtle)] object-cover md:order-none"
             />
+
+            <div
+              className="order-3 flex flex-1 flex-col border-t border-[var(--border-subtle)] pt-4 md:order-none md:mt-5"
+              aria-labelledby="education-heading"
+            >
+              <h3
+                id="education-heading"
+                className="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+              >
+                Education
+              </h3>
+              <ol className="mt-3 grid flex-1 gap-3">
+                {ACADEMIC_MILESTONES.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex flex-col justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3"
+                  >
+                    <p className="text-xs font-bold leading-snug text-[var(--ink-primary)]">
+                      {item.institution} &middot;{' '}
+                      <span className="font-mono-label font-medium text-[var(--accent-text)]">
+                        {item.period}
+                      </span>
+                    </p>
+                    <p className="mt-1 text-xs leading-snug text-[var(--ink-muted)]">
+                      {item.program}
+                    </p>
+                    <p className="mt-1 text-xs font-medium leading-snug text-[var(--ink-primary)]">
+                      {item.detail}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
-          <div>
-            <h2
-              id="about-heading"
-              className="font-display-name text-2xl font-bold tracking-tight text-[var(--accent-display)] sm:text-3xl md:text-4xl"
-            >
-              {PROFILE.fullName}
-            </h2>
+          <div className="contents md:flex md:h-full md:flex-col md:justify-between md:gap-6">
+            <div className="contents md:block">
+              <div className="order-2 md:order-none">
+                <h2
+                  id="about-heading"
+                  className="font-display-name text-2xl font-bold tracking-tight text-[var(--accent-display)] sm:text-3xl md:text-4xl"
+                >
+                  {PROFILE.fullName}
+                </h2>
 
-            <p className="mt-5 max-w-[72ch] text-base leading-[2.1] text-[var(--ink-muted)] md:text-lg md:leading-[2.15]">
-              I&apos;m a <InlinePill icon={GraduationCap}>sophomore IT student</InlinePill> at{' '}
-              <InlinePill icon={Building2}>Asia Pacific College</InlinePill> working across{' '}
-              <InlinePill icon={Cloud}>cloud</InlinePill>,{' '}
-              <InlinePill icon={Database}>databases</InlinePill>, and{' '}
-              <InlinePill icon={Palette}>UI/UX</InlinePill>.
-            </p>
+                <p className="mt-4 max-w-[72ch] text-base leading-[2.1] text-[var(--ink-muted)] md:mt-5 md:text-lg md:leading-[2.15]">
+                  I&apos;m a <InlinePill icon={GraduationCap}>sophomore IT student</InlinePill> at{' '}
+                  <InlinePill icon={Building2}>Asia Pacific College</InlinePill> working across{' '}
+                  <InlinePill icon={Cloud}>cloud</InlinePill>,{' '}
+                  <InlinePill icon={Database}>databases</InlinePill>, and{' '}
+                  <InlinePill icon={Palette}>UI/UX</InlinePill>.
+                </p>
 
-            <p className="mt-3 max-w-[72ch] text-base leading-[2.1] text-[var(--ink-muted)] md:text-lg md:leading-[2.15]">
-              Right now I&apos;m building{' '}
-              <InlinePill icon={Wrench}>hands-on projects</InlinePill> every term. I love turning{' '}
-              <InlinePill icon={PenTool}>rough ideas</InlinePill> into clean, working systems.
-            </p>
+                <p className="mt-3 max-w-[72ch] text-base leading-[2.1] text-[var(--ink-muted)] md:text-lg md:leading-[2.15]">
+                  Right now I&apos;m building{' '}
+                  <InlinePill icon={Wrench}>hands-on projects</InlinePill> every term. I love turning{' '}
+                  <InlinePill icon={PenTool}>rough ideas</InlinePill> into clean, working systems.
+                </p>
+              </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/cv"
-                className="cta-neutral inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold no-underline"
-              >
-                <span>Open Curriculum Vitae</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/certificates"
-                className="cta-neutral inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold no-underline"
-              >
-                <Award className="h-4 w-4" aria-hidden="true" />
-                <span>View Certificates</span>
-              </Link>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="cta-neutral inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold no-underline"
-              >
-                <GithubIcon className="h-4 w-4" />
-                <span>GitHub Profile</span>
-              </a>
+              <div className="order-4 md:order-none">
+                <dl className="grid gap-3 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-2 md:mt-5">
+                  <div>
+                    <dt className="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      Target OJT Roles
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)]">
+                      {PROFILE.ojtRoles}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      OJT Availability
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)]">
+                      {PROFILE.ojtAvailability}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      Languages
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)]">
+                      {PROFILE.languages}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono-label text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      Location
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)]">
+                      {PROFILE.location}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
+                  <Link
+                    to="/cv"
+                    className="cta-neutral cta-accent-border inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold no-underline sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <span>Open CV</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/certificates"
+                    className="cta-neutral cta-accent-border inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold no-underline sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <Award className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <span>View Certificates</span>
+                  </Link>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cta-neutral cta-accent-border inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold no-underline sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span>GitHub Profile</span>
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cta-neutral cta-accent-border inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold no-underline sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <LinkedInIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span>LinkedIn Profile</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Compact Core Engineering Focus */}
+            <div className="order-5 border-t border-[var(--border-subtle)] pt-5 md:order-none" aria-labelledby="focus-heading">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3
+                  id="focus-heading"
+                  className="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+                >
+                  Core Engineering Focus
+                </h3>
+
+                <Link
+                  to="/skills"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] no-underline hover:underline"
+                >
+                  <span>View Full Tech Stack</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {ENGINEERING_FOCUS.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                  >
+                    <h4 className="text-sm font-bold text-[var(--ink-primary)]">{item.title}</h4>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                      {item.summary}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-1">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={`${item.id}-${tag}`}
+                          className="font-mono-label rounded border border-[var(--pill-border)] bg-[var(--bg-linen)] px-2 py-0.5 text-[11px] text-[var(--ink-primary)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         <GitHubContributions />
-      </section>
-
-      {/* Core Engineering Focus */}
-      <section aria-labelledby="focus-heading">
-        <div>
-          <h2 id="focus-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
-            Core Engineering Focus
-          </h2>
-          <p className="mt-2 max-w-[65ch] text-sm text-[var(--ink-muted)] md:text-base">
-            Foundations built across coursework, hardware labs, and self-directed software projects.
-          </p>
-        </div>
-
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {ENGINEERING_FOCUS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
-            >
-              <h3 className="text-lg font-bold text-[var(--ink-primary)]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {item.tags.map((tag) => (
-                  <span
-                    key={`${item.id}-${tag}`}
-                    className="font-mono-label rounded-md border border-[var(--pill-border)] bg-[var(--bg-linen)] px-2.5 py-0.5 text-xs text-[var(--ink-primary)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Featured Case Study Spotlight */}

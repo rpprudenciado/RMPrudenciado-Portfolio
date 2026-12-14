@@ -8,6 +8,9 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026     Removed blocking window.alert on submit            RMP         
+  12/14/2026   Tightened form spacing for single-screen fit         RMP         
+  12/14/2026   Removed Focus button; focus name on invalid          RMP         
 ================================================================================
 */
 import { forwardRef, useRef, useState } from 'react';
@@ -15,10 +18,10 @@ import { Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 export const CustomInput = forwardRef(({ label, id, error, ...rest }, ref) => (
-  <div className="flex flex-col gap-1.5">
+  <div className="flex flex-col gap-1">
     <label
       htmlFor={id}
-      className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+      className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[var(--ink-muted)]"
     >
       {label}
     </label>
@@ -26,7 +29,7 @@ export const CustomInput = forwardRef(({ label, id, error, ...rest }, ref) => (
       id={id}
       ref={ref}
       {...rest}
-      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-bg)] focus:outline-none"
+      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-bg)] focus:outline-none md:text-sm"
     />
     {error ? <p className="text-xs text-[#dc2626] dark:text-[#fca5a5]">{error}</p> : null}
   </div>
@@ -80,11 +83,11 @@ const ContactForm = () => {
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setStatusMessage('');
+      if (validationErrors.name) nameInputRef.current?.focus();
       return;
     }
 
     const summary = `Thank you, ${formData.name.trim()}! Your ${formData.inquiryType} entry was received (Preferred reply: ${formData.contactMethod}${formData.attachCvNote ? ', CV copy requested' : ''}). Note: No data is saved on this static demo.`;
-    window.alert(summary);
     setStatusMessage(summary);
   };
 
@@ -99,28 +102,18 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-7">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold tracking-tight text-[var(--ink-primary)]">
-            Guestbook, Feedback &amp; Inquiries
-          </h2>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">
-            Client-side validated form with instant preview (no data is stored).
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => nameInputRef.current?.focus()}
-          className="cta-neutral font-mono-label cursor-pointer rounded-full px-3.5 py-1.5 text-xs"
-        >
-          Focus Name Field
-        </button>
+    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
+      <div className="mb-3.5">
+        <h2 className="text-base font-bold tracking-tight text-[var(--ink-primary)] sm:text-lg">
+          Guestbook, Feedback &amp; Inquiries
+        </h2>
+        <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+          Client-side validated form with instant preview (no data is stored).
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-2">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2">
           <CustomInput
             ref={nameInputRef}
             id="contact-name"
@@ -147,11 +140,11 @@ const ContactForm = () => {
           />
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="flex flex-col gap-1">
             <label
               htmlFor="contact-type"
-              className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+              className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[var(--ink-muted)]"
             >
               Purpose
             </label>
@@ -160,7 +153,7 @@ const ContactForm = () => {
               name="inquiryType"
               value={formData.inquiryType}
               onChange={handleChange}
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] focus:border-[var(--accent-bg)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-base text-[var(--ink-primary)] focus:border-[var(--accent-bg)] focus:outline-none md:text-sm"
             >
               <option value="Guestbook / Portfolio Feedback">Guestbook / Portfolio Feedback</option>
               <option value="OJT / Internship Opportunity">OJT / Internship Opportunity</option>
@@ -169,11 +162,11 @@ const ContactForm = () => {
             </select>
           </div>
 
-          <fieldset className="m-0 flex flex-col justify-center gap-2 border-0 p-0">
-            <legend className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+          <fieldset className="m-0 flex flex-col justify-center gap-1.5 border-0 p-0">
+            <legend className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[var(--ink-muted)]">
               Preferred Reply
             </legend>
-            <div className="flex flex-wrap items-center gap-5 pt-1 text-base text-[var(--ink-primary)]">
+            <div className="flex flex-wrap items-center gap-5 pt-0.5 text-sm text-[var(--ink-primary)]">
               {['Email', 'LinkedIn'].map((method) => (
                 <label key={method} className="inline-flex cursor-pointer items-center gap-2">
                   <input
@@ -191,21 +184,21 @@ const ContactForm = () => {
           </fieldset>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1">
           <label
             htmlFor="contact-message"
-            className="font-mono-label text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+            className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[var(--ink-muted)]"
           >
             Message / Guestbook Comment
           </label>
           <textarea
             id="contact-message"
             name="message"
-            rows={4}
+            rows={2}
             placeholder="Share portfolio feedback, role details, or collaboration notes..."
             value={formData.message}
             onChange={handleChange}
-            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-bg)] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent-bg)] focus:outline-none md:text-sm"
           />
           {errors.message ? (
             <p className="text-xs text-[#dc2626] dark:text-[#fca5a5]">{errors.message}</p>
@@ -232,19 +225,19 @@ const ContactForm = () => {
           </div>
         ) : null}
 
-        <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex flex-col items-stretch gap-2.5 pt-0.5 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="submit"
-            className="cta-neutral inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="cta-neutral inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold sm:text-sm"
           >
-            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Submit Entry</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="cta-neutral inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium"
+            className="cta-neutral inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium"
           >
             {copied ? (
               <>

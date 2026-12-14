@@ -8,10 +8,18 @@ DATE COMPILED: Dec. 13, 2026
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
   12/13/2026                     INITIAL                            RMP         
+  12/14/2026               Added /skills route                      RMP         
+  12/14/2026         Added Skip to main content link                RMP         
+  12/14/2026          Mounted global Ask FAQ widget                 RMP         
+  12/14/2026    Wired Footer Ask FAQ trigger to FAQ dialog          RMP         
+  12/14/2026    Placed sticky FAQ and Top bar above Footer          RMP         
+  12/14/2026   Added navbar clearance & flex column to main         RMP         
+  12/14/2026  Tightened mobile main top padding pt-3 sm:pt-5        RMP         
 ================================================================================
 */
 import { useCallback, useContext, useEffect, useMemo, useState, useTransition } from 'react';
 import { HashRouter as Router, Link, Route, Routes, useLocation } from 'react-router-dom';
+import FaqWidget from './components/FaqWidget';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Modal from './components/Modal';
@@ -28,12 +36,14 @@ import CvPage from './pages/CvPage';
 import Home from './pages/Home';
 import Labs from './pages/Labs';
 import Projects from './pages/Projects';
+import Skills from './pages/Skills';
 
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
 const ROUTE_TITLES = {
   '/': PROFILE.shortName,
   '/projects': `${PROFILE.shortName} | Projects`,
+  '/skills': `${PROFILE.shortName} | Skills`,
   '/labs': `${PROFILE.shortName} | Hardware Labs`,
   '/certificates': `${PROFILE.shortName} | Certificates`,
   '/contact': `${PROFILE.shortName} | Contact`,
@@ -136,13 +146,20 @@ const PortfolioContent = () => {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--accent-bg)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent-ink)] focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <Header
         aboutActive={aboutActive}
         onAboutSelect={() => setAboutActive(true)}
         onClearAbout={() => setAboutActive(false)}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col pt-3 focus:outline-none sm:pt-5">
         <Routes>
           <Route
             path="/"
@@ -170,6 +187,7 @@ const PortfolioContent = () => {
               </Projects>
             }
           />
+          <Route path="/skills" element={<Skills />} />
           <Route path="/labs" element={<Labs onPreviewMedia={handlePreviewMedia} />} />
           <Route
             path="/certificates"
@@ -188,6 +206,8 @@ const PortfolioContent = () => {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+
+      <FaqWidget />
 
       <Footer />
 
