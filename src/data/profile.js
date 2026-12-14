@@ -12,6 +12,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026   Added academic milestones & OJT FAQ entries          RMP         
   12/14/2026   Uniformized Education labels for About & CV          RMP         
   12/14/2026      Refined connected 5-item FAQ sequence             RMP         
+  12/14/2026   Restored UTF-8 dashes & middle dots in metadata        RMP         
 ================================================================================
 */
 import portraitImg from '../assets/portfolio-portrait.jpg';
@@ -25,9 +26,9 @@ export const PROFILE = {
   collegeHonor: "Director's List (Freshman Year)",
   institution: 'Asia Pacific College',
   location: 'Taguig City / Makati City, Metro Manila, Philippines',
-  languages: 'English Â· Filipino',
+  languages: 'English · Filipino',
   ojtRoles: 'Cloud, Security, UI/UX Design & Hardware Systems',
-  ojtAvailability: '3rdâ€“4th Year Â· Makati / BGC / Taguig (Hybrid)',
+  ojtAvailability: '3rd–4th Year · Makati / BGC / Taguig (Hybrid)',
   email: 'prudenciadorhonamae@gmail.com',
   githubUsername: 'rpprudenciado',
   githubUrl: 'https://github.com/rpprudenciado',
@@ -47,24 +48,24 @@ export const VERIFIABLE_STATS = [
 export const ACADEMIC_MILESTONES = [
   {
     id: 'apc-college',
-    period: '2025â€“Present',
+    period: '2025–Present',
     institution: 'Asia Pacific College',
     program: 'Bachelor of Science in Information Technology',
-    detail: "Sophomore Â· Director's List",
+    detail: "Sophomore · Director's List",
   },
   {
     id: 'pccr-shs',
-    period: '2023â€“2025',
+    period: '2023–2025',
     institution: 'Philippine College of Criminology',
-    program: 'Senior High School Â· Humanities and Social Sciences',
-    detail: 'With High Honors Â· Class Rank 1',
+    program: 'Senior High School · Humanities and Social Sciences',
+    detail: 'With High Honors · Class Rank 1',
   },
   {
     id: 'mbhs-jhs',
-    period: '2019â€“2023',
+    period: '2019–2023',
     institution: 'Muntinlupa Business High School Main',
-    program: 'Junior High School Â· Computer System Servicing',
-    detail: 'With High Honors Â· Overall Class of 2022-2023 Rank 8',
+    program: 'Junior High School · Computer System Servicing',
+    detail: 'With High Honors · Overall Class of 2022-2023 Rank 8',
   },
 ];
 

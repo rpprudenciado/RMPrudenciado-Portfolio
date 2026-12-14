@@ -11,6 +11,7 @@ DATE COMPILED: Dec. 13, 2026
   12/14/2026          Added Skills navigation route                 RMP         
   12/14/2026        Added visible theme mode indicator              RMP         
   12/14/2026    Reverted theme toggle to icon-only circle           RMP         
+  12/14/2026    Fixed UTF-8 dashes & scaled mobile navbar ~15%      RMP         
 ================================================================================
 */
 import { useContext, useState } from 'react';
@@ -65,13 +66,13 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
         <Link
           to="/"
           onClick={handleBrandClick}
-          className="font-mono-label flex shrink-0 items-center gap-2 text-base font-extrabold tracking-wider text-[var(--accent-display)] no-underline sm:gap-3 sm:text-[1.1rem]"
-          title="RM Prudenciado â€” Home"
+          className="font-mono-label flex shrink-0 items-center gap-2.5 text-[1.1rem] font-extrabold tracking-wider text-[var(--accent-display)] no-underline sm:gap-3"
+          title="RM Prudenciado — Home"
         >
           <img
             src={PROFILE.portrait}
             alt=""
-            className="h-7 w-7 rounded-lg border border-[var(--border-subtle)] object-cover sm:h-9 sm:w-9"
+            className="h-8 w-8 rounded-lg border border-[var(--border-subtle)] object-cover sm:h-9 sm:w-9"
           />
           <span>RMP</span>
         </Link>
@@ -102,7 +103,7 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <NavLink
             to="/cv"
             onClick={() => {
@@ -110,7 +111,7 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
               onClearAbout();
             }}
             className={({ isActive }) =>
-              `font-mono-label inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold no-underline transition-colors sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm ${
+              `font-mono-label inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold no-underline transition-colors sm:px-7 sm:py-3.5 sm:text-sm ${
                 isActive
                   ? 'border-[var(--accent-bg)] bg-[var(--accent-bg)] text-[var(--accent-ink)]'
                   : 'border-[var(--border-subtle)] bg-[var(--ink-primary)] text-[var(--bg-canvas)] hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)]'
@@ -118,7 +119,7 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
             }
             title="Open printable Curriculum Vitae"
           >
-            <FileText className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+            <FileText className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
             <span>CV</span>
           </NavLink>
 
@@ -127,13 +128,13 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
             onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
             aria-pressed={state.darkMode}
             aria-label={state.darkMode ? 'Dark mode active. Switch to light mode' : 'Light mode active. Switch to dark mode'}
-            title={state.darkMode ? 'Dark mode active â€” switch to light mode' : 'Light mode active â€” switch to dark mode'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] sm:h-11 sm:w-11"
+            title={state.darkMode ? 'Dark mode active — switch to light mode' : 'Light mode active — switch to dark mode'}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-bg)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] sm:h-11 sm:w-11"
           >
             {state.darkMode ? (
-              <Moon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+              <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
             ) : (
-              <Sun className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+              <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
             )}
           </button>
 
@@ -142,12 +143,12 @@ const Header = ({ aboutActive, onAboutSelect, onClearAbout }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`${styles.mobileOnly} inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] sm:h-11 sm:w-11`}
+            className={`${styles.mobileOnly} inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--ink-primary)] sm:h-11 sm:w-11`}
           >
             {mobileOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-[18px] w-[18px]" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
             )}
           </button>
         </div>
