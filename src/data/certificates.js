@@ -7,9 +7,9 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
-  12/14/2026  Curated skill certificates (6 featured + all)         RMP         
-  12/14/2026    Restored UTF-8 em-dash in Java title                  RMP         
+  12/13/2026         Created certificates data module               RMP         
+  12/14/2026           Curated 8 skill certificates                 RMP         
+  12/14/2026       Restored UTF-8 em-dash in Java title             RMP         
 ================================================================================
 */
 import certCisco1Img from '../assets/certificates/exploring-networks-cisco-packet-tracer.png';

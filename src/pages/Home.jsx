@@ -7,24 +7,24 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026     Created Hero, About & Spotlight landing            RMP         
   12/13/2026         Added GitHub contributions card                RMP         
   12/14/2026       Added /skills link in Focus section              RMP         
   12/14/2026    Added school metadata & academic timeline           RMP         
-  12/14/2026  Moved uniform Education under portrait in #abo        RMP         
-  12/14/2026  Placed compact Core Engineering Focus in #abou        RMP         
-  12/14/2026  Aligned Education & Core Focus rows in #about         RMP         
-  12/14/2026  Aligned bottom edge of Education & Core Focus         RMP         
-  12/14/2026  Filled left column with equal-height Edu cards        RMP         
+  12/14/2026      Moved uniform Education under portrait            RMP         
+  12/14/2026      Placed compact Core Engineering Focus             RMP         
+  12/14/2026     Aligned Education & Focus rows in #about           RMP         
+  12/14/2026     Aligned bottom of Education & Core Focus           RMP         
+  12/14/2026    Filled left column with equal-height cards          RMP         
   12/14/2026     Increased #about scroll-mt-40 clearance            RMP         
   12/14/2026    Adjusted Hero height for main top padding           RMP         
   12/14/2026        Centered About CTA pill button row              RMP         
   12/14/2026     Applied cta-accent-border to About CTAs            RMP         
   12/14/2026      Left-aligned About CTA pill button row            RMP         
   12/14/2026    Updated mobile Hero, About order & Open CV          RMP         
-  12/14/2026  Centered mobile Hero, enlarged CTAs & spacing         RMP         
-  12/14/2026  Left-aligned mobile Hero & stacked CTAs/stats         RMP         
-  12/14/2026   Adjusted #about scroll-mt & featured pill sizing     RMP         
+  12/14/2026       Centered mobile Hero, CTAs & spacing             RMP         
+  12/14/2026     Left-aligned mobile Hero & stacked CTAs            RMP         
+  12/14/2026     Adjusted #about scroll-mt & pill sizing            RMP         
 ================================================================================
 */
 import { Link } from 'react-router-dom';

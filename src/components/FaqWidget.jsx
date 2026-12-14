@@ -7,7 +7,7 @@ DATE COMPILED: Dec. 14, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/14/2026                     INITIAL                            RMP         
+  12/14/2026       Created FAQ widget and Portal dialog             RMP         
   12/14/2026    Converted to non-overlay Portal FAQ dialog          RMP         
   12/14/2026     Added sticky Ask FAQ and Back-to-Top bar           RMP         
 ================================================================================

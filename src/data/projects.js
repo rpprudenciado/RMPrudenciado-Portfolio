@@ -7,9 +7,9 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026     Created projects case-study data module            RMP         
   12/13/2026         Added PDF paper links & RevTech                RMP         
-  12/14/2026    Restored UTF-8 dashes & dots in project metadata      RMP         
+  12/14/2026     Restored UTF-8 dashes & dots in projects           RMP         
 ================================================================================
 */
 export const SYSTEM_LAYERS = ['All', 'Web & UI/UX', 'Python & Java', 'Systems & Process'];
