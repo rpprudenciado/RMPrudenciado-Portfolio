@@ -7,12 +7,12 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026     Created printable Curriculum Vitae route           RMP         
   12/14/2026    Aligned certification summary with /certs           RMP         
-  12/14/2026  Upgraded CV typography, honors & OJT metadata         RMP         
+  12/14/2026      Upgraded CV typography & OJT metadata             RMP         
   12/14/2026   Added BackToHomeLink in print-hidden header          RMP         
   12/14/2026       Tightened mobile section top padding             RMP         
-  12/14/2026     Restored UTF-8 em-dashes in project titles           RMP         
+  12/14/2026    Restored UTF-8 em-dashes in project titles          RMP         
 ================================================================================
 */
 import { Printer } from 'lucide-react';

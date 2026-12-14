@@ -7,14 +7,14 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026        Created SPA router and state hooks              RMP         
   12/14/2026               Added /skills route                      RMP         
   12/14/2026         Added Skip to main content link                RMP         
   12/14/2026          Mounted global Ask FAQ widget                 RMP         
   12/14/2026    Wired Footer Ask FAQ trigger to FAQ dialog          RMP         
   12/14/2026    Placed sticky FAQ and Top bar above Footer          RMP         
   12/14/2026   Added navbar clearance & flex column to main         RMP         
-  12/14/2026  Tightened mobile main top padding pt-3 sm:pt-5        RMP         
+  12/14/2026        Tightened mobile main top padding               RMP         
 ================================================================================
 */
 import { useCallback, useContext, useEffect, useMemo, useState, useTransition } from 'react';

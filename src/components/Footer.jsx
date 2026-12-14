@@ -7,7 +7,7 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026       Created site Footer and social links             RMP         
   12/14/2026        Added direct OJT reach-out prompt               RMP         
   12/14/2026    Added Ask FAQ trigger & Back-to-Top button          RMP         
   12/14/2026    Removed FAQ and Top controls to sticky bar          RMP         

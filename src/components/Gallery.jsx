@@ -7,9 +7,9 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026        Created hardware lab photo gallery              RMP         
   12/14/2026   Grouped photo cards and repo-only lab cards          RMP         
-  12/14/2026      Restored UTF-8 middle dots in subtitles             RMP         
+  12/14/2026     Restored UTF-8 middle dots in subtitles            RMP         
 ================================================================================
 */
 import { ArrowUpRight, Cpu, Maximize2 } from 'lucide-react';

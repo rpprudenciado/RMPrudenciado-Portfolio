@@ -7,11 +7,11 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
-  12/14/2026   Show 6 initial cards + View All Certificates         RMP         
+  12/13/2026      Created filterable Certificates route             RMP         
+  12/14/2026          Show 6 cards + View All toggle                RMP         
   12/14/2026      Added BackToHomeLink navigation header            RMP         
   12/14/2026       Tightened mobile section top padding             RMP         
-  12/14/2026      Restored UTF-8 middle dots in subtitles             RMP         
+  12/14/2026     Restored UTF-8 middle dots in subtitles            RMP         
 ================================================================================
 */
 import { useState } from 'react';

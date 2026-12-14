@@ -7,7 +7,7 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026     Created Light/Dark ThemeProvider context           RMP         
 ================================================================================
 */
 import { useEffect, useReducer } from 'react';

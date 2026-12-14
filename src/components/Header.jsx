@@ -7,13 +7,13 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026       Created sticky Header and mobile nav             RMP         
   12/14/2026          Added Skills navigation route                 RMP         
   12/14/2026        Added visible theme mode indicator              RMP         
   12/14/2026    Reverted theme toggle to icon-only circle           RMP         
-  12/14/2026    Fixed UTF-8 dashes & scaled mobile navbar ~15%      RMP         
-  12/14/2026  Fixed About scroll clearance after mobile drawer     RMP         
-  12/14/2026       Scaled mobile navbar +10% larger               RMP         
+  12/14/2026     Fixed dashes & scaled mobile navbar ~15%           RMP         
+  12/14/2026      Fixed About scroll clearance on mobile            RMP         
+  12/14/2026         Scaled mobile navbar +10% larger               RMP         
 ================================================================================
 */
 import { useContext, useRef, useState } from 'react';

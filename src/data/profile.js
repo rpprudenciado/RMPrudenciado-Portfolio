@@ -7,12 +7,12 @@ DATE COMPILED: Dec. 13, 2026
 ================================================================================
      DATE                      DESCRIPTION                    PROGRAMMER NAME   
 ================================================================================
-  12/13/2026                     INITIAL                            RMP         
+  12/13/2026      Created profile and stats data module             RMP         
   12/14/2026     Updated PUBLIC REPOSITORIES stat to 10+            RMP         
   12/14/2026   Added academic milestones & OJT FAQ entries          RMP         
   12/14/2026   Uniformized Education labels for About & CV          RMP         
   12/14/2026      Refined connected 5-item FAQ sequence             RMP         
-  12/14/2026   Restored UTF-8 dashes & middle dots in metadata        RMP         
+  12/14/2026     Restored UTF-8 dashes & dots in metadata           RMP         
 ================================================================================
 */
 import portraitImg from '../assets/portfolio-portrait.jpg';
